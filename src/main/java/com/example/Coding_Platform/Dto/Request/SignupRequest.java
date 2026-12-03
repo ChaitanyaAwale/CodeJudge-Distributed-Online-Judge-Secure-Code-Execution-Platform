@@ -8,7 +8,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class Signup {
+public class SignupRequest {
     @NotBlank(message = "Name is required")
     @Size(min=3,max=100,message = "Name must be in 3 to 100 of length")
     private String fullName;
@@ -20,5 +20,5 @@ public class Signup {
 
     @NotBlank
     @Size(min=5,max=20,message = "the password must be of length 5 to 20")
-    private String passWord;
+    private String password;
 }

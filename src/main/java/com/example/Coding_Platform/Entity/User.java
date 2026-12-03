@@ -2,16 +2,18 @@ package com.example.Coding_Platform.Entity;
 
 import com.example.Coding_Platform.Enum.Role;
 import jakarta.persistence.*;
+import jdk.jshell.ImportSnippet;
 import lombok.*;
 
 import java.time.LocalDateTime;
 
 @Entity
 @Getter
+@Builder
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
-@RequiredArgsConstructor
+@AllArgsConstructor
+//@RequiredArgsConstructor
 public class User {
 
     @Id
@@ -26,7 +28,7 @@ public class User {
     private String password;
 
     @Column(nullable = false,length=100)
-    private String name;
+    private String fullname;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
@@ -39,6 +41,7 @@ public class User {
     private LocalDateTime createdAt;
 
     private LocalDateTime updatedAt;
+
 
     @PrePersist
     protected void onCreate() {
