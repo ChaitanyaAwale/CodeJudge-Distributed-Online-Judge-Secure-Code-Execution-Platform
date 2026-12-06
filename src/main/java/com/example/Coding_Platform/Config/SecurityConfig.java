@@ -36,6 +36,21 @@ public class SecurityConfig {
                                 "/api/v1/auth/login"
                         ).permitAll()
                         .requestMatchers("/error").permitAll()
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/v1/problems/**"
+                        ).hasRole("ADMIN")
+
+                        .requestMatchers(
+                                HttpMethod.PUT,
+                                "/api/v1/problems/**"
+                        ).hasRole("ADMIN")
+
+                        .requestMatchers(
+                                HttpMethod.DELETE,
+                                "/api/v1/problems/**"
+                        ).hasRole("ADMIN")
+
                         .anyRequest().authenticated()
 
                 )

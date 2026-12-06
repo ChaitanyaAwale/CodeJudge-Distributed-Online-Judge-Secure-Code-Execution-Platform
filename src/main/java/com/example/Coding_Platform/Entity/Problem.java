@@ -1,6 +1,7 @@
 package com.example.Coding_Platform.Entity;
 
 
+import com.example.Coding_Platform.Enum.Difficulty;
 import jakarta.annotation.Nullable;
 import jakarta.persistence.*;
 import lombok.*;
@@ -69,7 +70,7 @@ public class Problem {
     {
         createdAt=LocalDateTime.now();
         updatedAt=LocalDateTime.now();
-        if(active=null)
+        if(active==null)
         {
             active=true;
         }

@@ -18,11 +18,11 @@ public class CustomerUserDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        User user= userRepository.findByEmail(username).orElseThrow(()-> new RuntimeException("User doesnt exist" ));
+        User user= userRepository.findByEmail(username).orElseThrow(()-> new UsernameNotFoundException("User doesnt exist" ));
         return org.springframework.security.core.userdetails.User
                 .withUsername(user.getEmail())
                         .password(user.getPassword())
-                .authorities("Role_"+user.getRole().name())
+                .authorities("ROLE_"+user.getRole().name())
                 .disabled(!Boolean.TRUE.equals(user.getActive()))
                 .build();
 
