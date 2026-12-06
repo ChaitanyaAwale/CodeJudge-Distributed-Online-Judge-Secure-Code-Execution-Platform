@@ -50,6 +50,25 @@ public class SecurityConfig {
                                 HttpMethod.DELETE,
                                 "/api/v1/problems/**"
                         ).hasRole("ADMIN")
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/v1/problems/*/test-cases/public"
+                        ).permitAll()
+
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/v1/problems/*/test-cases"
+                        ).hasRole("ADMIN")
+
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/v1/problems/*/test-cases"
+                        ).hasRole("ADMIN")
+
+                        .requestMatchers(
+                                HttpMethod.DELETE,
+                                "/api/v1/test-cases/**"
+                        ).hasRole("ADMIN")
 
                         .anyRequest().authenticated()
 
